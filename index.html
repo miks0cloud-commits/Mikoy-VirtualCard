@@ -119,4 +119,196 @@
       font-weight: 500;
       cursor: pointer;
     }
-    .tab-btn.active { color: var(--accent); background: var
+    .tab-btn.active { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); }
+
+    .tab-panel { display: none; flex-direction: column; gap: 16px; }
+    .tab-panel.active { display: flex; }
+
+    .panel {
+      background: var(--panel-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .panel h3 { font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .panel p { font-size: 14px; line-height: 1.55; }
+
+    .grid-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { font-size: 12px; padding: 5px 10px; border-radius: 6px; background: var(--card-bg); border: 1px solid var(--border); }
+
+    .links { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 13px; }
+    .links li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .links a { color: var(--text); text-decoration: none; word-break: break-all; }
+    .links a:hover { color: var(--accent); }
+
+    .copy-mini { background: var(--card-bg); border: 1px solid var(--border); color: var(--muted); border-radius: 5px; font-size: 11px; padding: 3px 7px; cursor: pointer; }
+
+    .workflow-list { display: flex; flex-direction: column; gap: 10px; }
+    .workflow-item { background: var(--card-bg); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 12px 14px; }
+    .workflow-item strong { display: block; font-size: 13px; margin-bottom: 4px; }
+    .workflow-item span { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+    .qr-box { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding: 10px 0; }
+    .qr-frame { background: #fff; padding: 12px; border-radius: 12px; }
+    .qr-frame img { display: block; width: 170px; height: 170px; }
+
+    .footer-stats { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      background: var(--card-bg); color: #fff; border: 1px solid var(--accent);
+      padding: 9px 16px; border-radius: 999px; font-size: 13px;
+      display: none; z-index: 100;
+    }
+
+    @media (max-width: 740px) {
+      .card { grid-template-columns: 1fr; }
+      .profile { border-right: none; border-bottom: 1px solid var(--border); padding-right: 0; padding-bottom: 20px; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="btn" type="button" onclick="downloadVcf()">Save Contact (.vcf)</button>
+  </div>
+
+  <div class="card-wrapper" id="cardWrapper">
+    <main class="card">
+      <section class="profile">
+        <div class="avatar"><img src="./port.png" alt="Profile Avatar" /></div>
+        <h1 class="name" id="nameText">Your Name</h1>
+        <div class="handle" id="handleText" onclick="copyText('handleText', 'GitHub handle copied!')">@yourgithub</div>
+        <div class="role" id="roleText">E-Commerce Warehouse &amp; Admin Ops</div>
+        <div class="status"><span class="dot"></span><span>Open to Collaborations</span></div>
+      </section>
+
+      <section class="details">
+        <nav class="tabs">
+          <button class="tab-btn active" id="btn-overview" type="button" onclick="switchTab('overview')">Overview</button>
+          <button class="tab-btn" id="btn-workflows" type="button" onclick="switchTab('workflows')">Workflows</button>
+          <button class="tab-btn" id="btn-qr" type="button" onclick="switchTab('qr')">QR Code</button>
+        </nav>
+
+        <div class="tab-panel active" id="tab-overview">
+          <div class="panel">
+            <h3>About Me</h3>
+            <p id="aboutText">Managing return-to-warehouse tracking, RNR claims, and automated reconciliation workflows. Based in the Philippines | Cloud Ecommerce Operations.</p>
+          </div>
+          <div class="grid-2">
+            <div class="panel">
+              <h3>Tools &amp; Skills</h3>
+              <div class="tags">
+                <span class="tag">Google Sheets</span>
+                <span class="tag">XLOOKUP / LAMBDA</span>
+                <span class="tag">Shopee</span>
+                <span class="tag">Lazada</span>
+                <span class="tag">TikTok Shop</span>
+                <span class="tag">Anchanto</span>
+                <span class="tag">Xubuntu</span>
+                <span class="tag">GitHub Pages</span>
+              </div>
+            </div>
+            <div class="panel">
+              <h3>Contact &amp; Links</h3>
+              <ul class="links">
+                <li><a id="githubLink" href="https://github.com/yourgithub" target="_blank" rel="noopener">github.com/yourgithub</a><button class="copy-mini" type="button" onclick="copyText('githubLink', 'GitHub link copied!')">Copy</button></li>
+                <li><a id="emailLink" href="mailto:you@example.com">you@example.com</a><button class="copy-mini" type="button" onclick="copyText('emailLink', 'Email copied!')">Copy</button></li>
+                <li><span id="locationText">Calamba, Philippines</span></li>
+                <li><a id="linkedinLink" href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener">linkedin.com/in/yourprofile</a><button class="copy-mini" type="button" onclick="copyText('linkedinLink', 'LinkedIn copied!')">Copy</button></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-workflows">
+          <div class="panel">
+            <h3>Key Operations &amp; Automation</h3>
+            <div class="workflow-list">
+              <div class="workflow-item"><strong>Return &amp; RNR Claims Monitoring</strong><span>Tracking failed deliveries, lost/scrapped items, and dispute outcomes across Shopee, Lazada, TikTok Shop, and Anchanto.</span></div>
+              <div class="workflow-item"><strong>Google Sheets Reconciliation</strong><span>Automated lookup pipelines using ARRAYFORMULA, MAP, LAMBDA, XLOOKUP, and IMPORTRANGE across multi-brand seller accounts.</span></div>
+              <div class="workflow-item"><strong>Daily PDT Equipment Reporting</strong><span>Coordinating 1st &amp; 2nd Shift PDT scanner deployment summaries across warehouse departments.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-qr">
+          <div class="panel qr-box">
+            <div class="qr-frame">
+              <img id="qrImage" src="https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=https%3A%2F%2Fgithub.com%2Fyourgithub" alt="QR Code" />
+            </div>
+            <p style="font-size:13px; color:var(--muted);">Scan to open <strong id="qrLabel" style="color:var(--text);">github.com/yourgithub</strong></p>
+          </div>
+        </div>
+
+        <div class="footer-stats">
+          <span>Cloud Logic Limited</span><span>•</span><span>PDT &amp; Claims Monitoring</span><span>•</span><span>Automated Dashboards</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    function switchTab(name) {
+      var tabs = ["overview", "workflows", "qr"];
+      for (var i = 0; i < tabs.length; i++) {
+        var t = tabs[i];
+        var panel = document.getElementById("tab-" + t);
+        var btn = document.getElementById("btn-" + t);
+        if (panel) panel.className = (t === name) ? "tab-panel active" : "tab-panel";
+        if (btn) btn.className = (t === name) ? "tab-btn active" : "tab-btn";
+      }
+    }
+
+    function showToast(msg) {
+      var toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.style.display = "block";
+      setTimeout(function() { toast.style.display = "none"; }, 2000);
+    }
+
+    function copyText(id, msg) {
+      var el = document.getElementById(id);
+      if (!el || !navigator.clipboard) return;
+      navigator.clipboard.writeText(el.textContent).then(function() {
+        showToast(msg || "Copied!");
+      });
+    }
+
+    function downloadVcf() {
+      var name = document.getElementById("nameText").textContent;
+      var role = document.getElementById("roleText").textContent;
+      var email = document.getElementById("emailLink").textContent;
+      var gh = document.getElementById("githubLink").href;
+      var loc = document.getElementById("locationText").textContent;
+      var about = document.getElementById("aboutText").textContent;
+      var vcf = ["BEGIN:VCARD", "VERSION:3.0", "FN:" + name, "TITLE:" + role, "EMAIL:" + email, "URL:" + gh, "ADR:;;" + loc + ";;;;", "NOTE:" + about, "END:VCARD"].join("\n");
+      var blob = new Blob([vcf], { type: "text/vcard" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "contact.vcf";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Contact card (.vcf) downloaded!");
+    }
+
+    var wrapper = document.getElementById("cardWrapper");
+    if (wrapper) {
+      wrapper.addEventListener("mousemove", function(e) {
+        var rect = wrapper.getBoundingClientRect();
+        var rx = ((e.clientY - rect.top - rect.height / 2) / (rect.height / 2)) * -7;
+        var ry = ((e.clientX - rect.left - rect.width / 2) / (rect.width / 2)) * 7;
+        wrapper.style.transform = "perspective(1200px) rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
+      });
+      wrapper.addEventListener("mouseleave", function() {
+        wrapper.style.transform = "perspective(1200px) rotateX(0deg) rotateY(0deg)";
+      });
+    }
+  </script>
+</body>
+</html>
