@@ -8,7 +8,7 @@
     :root {
       --bg: #0d1117;
       --card-bg: #161b22;
-      --panel-bg: #0f141b;
+      --panel-bg: #0d1117;
       --border: #30363d;
       --border-green: rgba(63, 185, 80, 0.35);
       --text: #e6edf3;
@@ -58,7 +58,6 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .btn:hover {
@@ -75,25 +74,18 @@
 
     .card {
       width: 100%;
-      background-color: #161b22;
-      background-image: radial-gradient(
-        circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(63, 185, 80, 0.12),
-        transparent 55%
-      );
-      border: 1.5px solid #30363d;
+      background-color: var(--card-bg);
+      border: 1.5px solid var(--border);
       border-radius: 16px;
       padding: 28px;
       display: grid;
       grid-template-columns: 245px minmax(0, 1fr);
       gap: 24px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .card:hover {
       border-color: var(--accent);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 28px rgba(63, 185, 80, 0.16);
     }
 
     .profile {
@@ -103,7 +95,7 @@
       text-align: center;
       justify-content: center;
       padding-right: 18px;
-      border-right: 1px solid #30363d;
+      border-right: 1px solid var(--border);
       min-width: 0;
     }
 
@@ -114,9 +106,8 @@
       border: 3px solid var(--accent);
       box-shadow: 0 0 24px var(--accent-glow);
       overflow: hidden;
-      background: #0d1117;
+      background: var(--bg);
       margin-bottom: 16px;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
     .avatar img {
@@ -127,41 +118,17 @@
       display: block;
     }
 
-    .avatar:hover {
-      transform: scale(1.05);
-      box-shadow: 0 0 34px rgba(63, 185, 80, 0.55);
-    }
-
-    .name {
-      font-size: 22px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .handle {
-      color: var(--accent);
-      font-size: 14px;
-      margin-bottom: 10px;
-      cursor: pointer;
-    }
-
-    .handle:hover { text-decoration: underline; }
-
-    .role {
-      color: var(--muted);
-      font-size: 13px;
-      margin-bottom: 16px;
-      line-height: 1.4;
-    }
+    .name { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+    .handle { color: var(--accent); font-size: 14px; margin-bottom: 10px; cursor: pointer; }
+    .role { color: var(--muted); font-size: 13px; margin-bottom: 16px; line-height: 1.4; }
 
     .status {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       font-size: 12px;
-      color: var(--text);
-      background: #0d1117;
-      border: 1px solid #30363d;
+      background: var(--bg);
+      border: 1px solid var(--border);
       border-radius: 999px;
       padding: 6px 12px;
     }
@@ -174,35 +141,24 @@
       box-shadow: 0 0 8px var(--accent);
     }
 
-    .details {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      min-width: 0;
-    }
+    .details { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 
     .tabs {
       display: flex;
       gap: 8px;
-      border-bottom: 1px solid #30363d;
+      border-bottom: 1px solid var(--border);
       padding-bottom: 12px;
     }
 
     .tab-btn {
-      background: #0d1117;
-      border: 1px solid #30363d;
+      background: var(--bg);
+      border: 1px solid var(--border);
       color: var(--muted);
       padding: 7px 14px;
       border-radius: 8px;
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .tab-btn:hover {
-      color: var(--text);
-      border-color: var(--border-green);
     }
 
     .tab-btn.active {
@@ -211,27 +167,15 @@
       border-color: var(--accent);
     }
 
-    .tab-panel {
-      display: none;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .tab-panel.active {
-      display: flex;
-    }
+    .tab-panel { display: none; flex-direction: column; gap: 16px; }
+    .tab-panel.active { display: flex; }
 
     .panel {
-      background-color: #0d1117;
-      border: 1.5px solid #30363d;
+      background-color: var(--panel-bg);
+      border: 1.5px solid var(--border);
       border-radius: 12px;
       padding: 16px 18px;
       min-width: 0;
-      transition: border-color 0.2s ease;
-    }
-
-    .panel:hover {
-      border-color: var(--border-green);
     }
 
     .panel h3 {
@@ -242,65 +186,27 @@
       margin-bottom: 10px;
     }
 
-    .panel p {
-      font-size: 14px;
-      line-height: 1.55;
-      color: var(--text);
-    }
+    .panel p { font-size: 14px; line-height: 1.55; }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 16px;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .grid-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .tag {
       font-size: 12px;
       padding: 5px 10px;
       border-radius: 6px;
-      background: #161b22;
-      border: 1px solid #30363d;
-      color: var(--text);
-      transition: border-color 0.2s ease, color 0.2s ease;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
     }
 
-    .tag:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .links {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      font-size: 13px;
-    }
-
-    .links li {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .links a {
-      color: var(--text);
-      text-decoration: none;
-      word-break: break-all;
-    }
-
+    .links { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 13px; }
+    .links li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .links a { color: var(--text); text-decoration: none; word-break: break-all; }
     .links a:hover { color: var(--accent); }
 
     .copy-mini {
-      background: #161b22;
-      border: 1px solid #30363d;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
       color: var(--muted);
       border-radius: 5px;
       font-size: 11px;
@@ -308,76 +214,30 @@
       cursor: pointer;
     }
 
-    .copy-mini:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .workflow-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    .workflow-list { display: flex; flex-direction: column; gap: 10px; }
     .workflow-item {
-      background: #161b22;
-      border: 1px solid #30363d;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
       border-left: 3px solid var(--accent);
       border-radius: 8px;
       padding: 12px 14px;
     }
+    .workflow-item strong { display: block; font-size: 13px; margin-bottom: 4px; }
+    .workflow-item span { font-size: 12px; color: var(--muted); line-height: 1.45; }
 
-    .workflow-item strong {
-      display: block;
-      font-size: 13px;
-      margin-bottom: 4px;
-      color: var(--text);
-    }
+    .qr-box { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding: 10px 0; }
+    .qr-frame { background: #ffffff; padding: 12px; border-radius: 12px; }
+    .qr-frame img { display: block; width: 170px; height: 170px; }
 
-    .workflow-item span {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    .qr-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      text-align: center;
-      padding: 10px 0;
-    }
-
-    .qr-frame {
-      background: #ffffff;
-      padding: 12px;
-      border-radius: 12px;
-    }
-
-    .qr-frame img {
-      display: block;
-      width: 170px;
-      height: 170px;
-    }
-
-    .footer-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      font-size: 12px;
-      color: var(--muted);
-      padding-top: 2px;
-    }
+    .footer-stats { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); }
 
     .toast {
       position: fixed;
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: #161b22;
-      color: #ffffff;
+      background: var(--card-bg);
+      color: #fff;
       border: 1px solid var(--accent);
       padding: 9px 16px;
       border-radius: 999px;
@@ -387,58 +247,44 @@
       transition: opacity 0.2s ease, transform 0.2s ease;
       z-index: 100;
     }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 740px) {
       .card { grid-template-columns: 1fr; }
-      .profile {
-        border-right: none;
-        border-bottom: 1px solid #30363d;
-        padding-right: 0;
-        padding-bottom: 20px;
-      }
+      .profile { border-right: none; border-bottom: 1px solid var(--border); padding-right: 0; padding-bottom: 20px; }
       .grid-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-
   <div class="toolbar">
-    <button class="btn" id="downloadVcfBtn">Save Contact (.vcf)</button>
+    <button class="btn" id="downloadVcfBtn" type="button">Save Contact (.vcf)</button>
   </div>
 
   <div class="card-wrapper" id="cardWrapper">
     <main class="card" id="card">
       <section class="profile">
         <div class="avatar">
-          <img src="port.png" alt="Profile Avatar" />
+          <img src="./port.png" alt="Profile Avatar" />
         </div>
-        <h1 class="name" id="nameText"></h1>
-        <div class="handle" id="handleText" title="Click to copy GitHub handle"></div>
-        <div class="role" id="roleText"></div>
-        <div class="status">
-          <span class="dot"></span>
-          <span>Open to Collaborations</span>
-        </div>
+        <h1 class="name" id="nameText">Your Name</h1>
+        <div class="handle" id="handleText" title="Click to copy GitHub handle">@yourgithub</div>
+        <div class="role" id="roleText">E-Commerce Warehouse &amp; Admin Ops</div>
+        <div class="status"><span class="dot"></span><span>Open to Collaborations</span></div>
       </section>
 
       <section class="details">
         <nav class="tabs" role="tablist">
-          <button class="tab-btn active" data-tab="overview">Overview</button>
-          <button class="tab-btn" data-tab="workflows">Workflows</button>
-          <button class="tab-btn" data-tab="qr">QR Code</button>
+          <button class="tab-btn active" data-tab="overview" type="button">Overview</button>
+          <button class="tab-btn" data-tab="workflows" type="button">Workflows</button>
+          <button class="tab-btn" data-tab="qr" type="button">QR Code</button>
         </nav>
 
         <div class="tab-panel active" id="tab-overview">
           <div class="panel">
             <h3>About Me</h3>
-            <p id="aboutText"></p>
+            <p id="aboutText">Managing return-to-warehouse tracking, RNR claims, and automated reconciliation workflows.</p>
           </div>
-
           <div class="grid-2">
             <div class="panel">
               <h3>Tools &amp; Skills</h3>
@@ -453,25 +299,13 @@
                 <span class="tag">GitHub Pages</span>
               </div>
             </div>
-
             <div class="panel">
               <h3>Contact &amp; Links</h3>
               <ul class="links">
-                <li>
-                  <a id="githubLink" target="_blank"></a>
-                  <button class="copy-mini" data-copy-target="githubLink">Copy</button>
-                </li>
-                <li>
-                  <a id="emailLink"></a>
-                  <button class="copy-mini" data-copy-target="emailLink">Copy</button>
-                </li>
-                <li>
-                  <span id="locationText"></span>
-                </li>
-                <li>
-                  <a id="linkedinLink" target="_blank"></a>
-                  <button class="copy-mini" data-copy-target="linkedinLink">Copy</button>
-                </li>
+                <li><a id="githubLink" target="_blank" rel="noopener">github.com/yourgithub</a><button class="copy-mini" data-copy-target="githubLink" type="button">Copy</button></li>
+                <li><a id="emailLink">you@example.com</a><button class="copy-mini" data-copy-target="emailLink" type="button">Copy</button></li>
+                <li><span id="locationText">Calamba, Philippines</span></li>
+                <li><a id="linkedinLink" target="_blank" rel="noopener">linkedin.com/in/yourprofile</a><button class="copy-mini" data-copy-target="linkedinLink" type="button">Copy</button></li>
               </ul>
             </div>
           </div>
@@ -481,39 +315,22 @@
           <div class="panel">
             <h3>Key Operations &amp; Automation</h3>
             <div class="workflow-list">
-              <div class="workflow-item">
-                <strong>Return &amp; RNR Claims Monitoring</strong>
-                <span>Tracking failed deliveries, lost/scrapped items, and dispute outcomes across Shopee, Lazada, TikTok Shop, and Anchanto.</span>
-              </div>
-              <div class="workflow-item">
-                <strong>Google Sheets Reconciliation</strong>
-                <span>Automated lookup pipelines using ARRAYFORMULA, MAP, LAMBDA, XLOOKUP, and IMPORTRANGE across multi-brand seller accounts.</span>
-              </div>
-              <div class="workflow-item">
-                <strong>Daily PDT Equipment Reporting</strong>
-                <span>Coordinating 1st &amp; 2nd Shift PDT scanner deployment summaries across warehouse departments.</span>
-              </div>
+              <div class="workflow-item"><strong>Return &amp; RNR Claims Monitoring</strong><span>Tracking failed deliveries, lost/scrapped items, and dispute outcomes across Shopee, Lazada, TikTok Shop, and Anchanto.</span></div>
+              <div class="workflow-item"><strong>Google Sheets Reconciliation</strong><span>Automated lookup pipelines using ARRAYFORMULA, MAP, LAMBDA, XLOOKUP, and IMPORTRANGE across multi-brand seller accounts.</span></div>
+              <div class="workflow-item"><strong>Daily PDT Equipment Reporting</strong><span>Coordinating 1st &amp; 2nd Shift PDT scanner deployment summaries across warehouse departments.</span></div>
             </div>
           </div>
         </div>
 
         <div class="tab-panel" id="tab-qr">
           <div class="panel qr-box">
-            <div class="qr-frame">
-              <img id="qrImage" src="" alt="QR Code linking to GitHub profile" />
-            </div>
-            <p style="font-size:13px; color:var(--muted);">
-              Scan to open <strong id="qrLabel" style="color:var(--text);"></strong>
-            </p>
+            <div class="qr-frame"><img id="qrImage" src="" alt="QR Code linking to GitHub profile" /></div>
+            <p style="font-size:13px; color:var(--muted);">Scan to open <strong id="qrLabel" style="color:var(--text);"></strong></p>
           </div>
         </div>
 
         <div class="footer-stats">
-          <span>Cloud Logic Limited</span>
-          <span>•</span>
-          <span>PDT &amp; Claims Monitoring</span>
-          <span>•</span>
-          <span>Automated Dashboards</span>
+          <span>Cloud Logic Limited</span><span>•</span><span>PDT &amp; Claims Monitoring</span><span>•</span><span>Automated Dashboards</span>
         </div>
       </section>
     </main>
@@ -522,7 +339,6 @@
   <div class="toast" id="toast">Copied!</div>
 
   <script>
-    // >>> EDIT YOUR PERSONAL INFO HERE <<<
     const profile = {
       name: "Your Name",
       handle: "yourgithub",
@@ -533,96 +349,27 @@
       about: "Managing return-to-warehouse tracking, RNR claims, and automated reconciliation workflows. Based in the Philippines | Cloud Ecommerce Operations."
     };
 
-    const $ = (id) => document.getElementById(id);
+    const \$ = (id) => document.getElementById(id);
 
     function showToast(msg) {
-      const toast = $("toast");
+      const toast = \$("toast");
+      if (!toast) return;
       toast.textContent = msg;
       toast.classList.add("show");
       setTimeout(() => toast.classList.remove("show"), 2000);
     }
 
     function renderProfile() {
-      const h = profile.handle.replace(/^@/, "");
+      const h = (profile.handle || "yourgithub").replace(/^@/, "");
       const ghUrl = `https://github.com/${h}`;
       const liUrl = profile.linkedin.startsWith("http") ? profile.linkedin : `https://${profile.linkedin}`;
 
-      $("nameText").textContent = profile.name;
-      $("handleText").textContent = `@${h}`;
-      $("roleText").textContent = profile.role;
-      $("aboutText").textContent = profile.about;
+      if ($("nameText")) $("nameText").textContent = profile.name;
+      if ($("handleText")) $("handleText").textContent = `@${h}`;
+      if ($("roleText")) $("roleText").textContent = profile.role;
+      if ($("aboutText")) $("aboutText").textContent = profile.about;
+      if ($("locationText")) $("locationText").textContent = profile.location;
 
-      $("githubLink").textContent = `github.com/${h}`;
-      $("githubLink").href = ghUrl;
-      $("emailLink").textContent = profile.email;
-      $("emailLink").href = `mailto:${profile.email}`;
-      $("locationText").textContent = profile.location;
-      $("linkedinLink").textContent = profile.linkedin.replace(/^https?:\/\//, "");
-      $("linkedinLink").href = liUrl;
-
-      $("qrLabel").textContent = `github.com/${h}`;
-      $("qrImage").src = `https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=${encodeURIComponent(ghUrl)}`;
-    }
-
-    const cardWrapper = $("cardWrapper");
-    const card = $("card");
-    cardWrapper.addEventListener("mousemove", (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -6;
-      const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 6;
-      cardWrapper.style.transform = `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-      card.style.setProperty("--mouse-x", `${x}px`);
-      card.style.setProperty("--mouse-y", `${y}px`);
-    });
-    cardWrapper.addEventListener("mouseleave", () => {
-      cardWrapper.style.transform = "perspective(1200px) rotateX(0deg) rotateY(0deg)";
-    });
-
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        $(`tab-${btn.dataset.tab}`).classList.add("active");
-      });
-    });
-
-    $("handleText").addEventListener("click", () => {
-      navigator.clipboard.writeText($("handleText").textContent).then(() => showToast("GitHub handle copied!"));
-    });
-    document.querySelectorAll(".copy-mini").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const text = $(btn.dataset.copyTarget).textContent;
-        navigator.clipboard.writeText(text).then(() => showToast("Copied to clipboard!"));
-      });
-    });
-
-    $("downloadVcfBtn").addEventListener("click", () => {
-      const h = profile.handle.replace(/^@/, "");
-      const vcf = [
-        "BEGIN:VCARD",
-        "VERSION:3.0",
-        `FN:${profile.name}`,
-        `TITLE:${profile.role}`,
-        `EMAIL:${profile.email}`,
-        `URL:https://github.com/${h}`,
-        `ADR:;;${profile.location};;;;`,
-        `NOTE:${profile.about}`,
-        "END:VCARD"
-      ].join("\n");
-      const blob = new Blob([vcf], { type: "text/vcard" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `${h}-contact.vcf`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("Contact card (.vcf) downloaded!");
-    });
-
-    renderProfile();
-  </script>
-</body>
-</html>
+      if (\$("githubLink")) { $("githubLink").textContent = `github.com/${h}`; $("githubLink").href = ghUrl; }
+      if (\$("emailLink")) { $("emailLink").textContent = profile.email; $("emailLink").href = `mailto:${profile.email}`; }
+      if (\$("linkedin
