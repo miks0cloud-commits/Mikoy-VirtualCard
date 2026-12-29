@@ -317,8 +317,8 @@
                 <h3>Contact &amp; Links</h3>
                 <ul class="links">
                   <li>
-                    <a id="pMail" href="mailto:miks.oncloud@gmail.com">miks.oncloud@gmail.com</a>
-                    <button class="copy" type="button" onclick="copyEl('pGh', 'Email copied')">Copy</button>
+                    <a id="pMail" href="https://mail.google.com/mail/?view=cm&fs=1&to=miks.oncloud%40gmail.com&su=Hello%20Mikoy" target="_blank" rel="noopener noreferrer">miks.oncloud@gmail.com</a>
+                    <button class="copy" type="button" onclick="copyEl('pMail', 'Email copied')">Copy</button>
                     </li>
                       <li>
                      <a id="pSms" href="sms:+639931246863?body=Hi%20there">+63 993 124 6863</a>
@@ -386,36 +386,72 @@
     function copyEl(id, msg) {
       var el = document.getElementById(id);
       if (!el) return;
-      var text = el.textContent || "";
+
+      var text = el.textContent.trim();
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () { showToast(msg); });
+        navigator.clipboard.writeText(text)
+          .then(function () { showToast(msg); })
+          .catch(function () { fallbackCopy(text, msg); });
+      } else {
+        fallbackCopy(text, msg);
       }
     }
 
+    function fallbackCopy(text, msg) {
+      var field = document.createElement("textarea");
+      field.value = text;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      try {
+        document.execCommand("copy");
+        showToast(msg);
+      } catch (error) {
+        showToast("Copy not supported by this browser");
+      }
+      document.body.removeChild(field);
+    }
+    function escapeVCard(value) {
+      return String(value || "")
+        .replace(/\\/g, "\\\\")
+        .replace(/\n/g, "\\n")
+        .replace(/,/g, "\\,")
+        .replace(/;/g, "\\;");
+    }
+
     function saveVcf() {
+      var name = document.getElementById("pName").textContent.trim();
+      var role = document.getElementById("pRole").textContent.trim();
+      var email = document.getElementById("pMail").textContent.trim();
+      var phoneLink = document.getElementById("pSms");
+      var phone = phoneLink ? phoneLink.textContent.trim() : "";
+      var location = document.getElementById("pLoc").textContent.trim();
+      var about = document.getElementById("pAbout").textContent.trim();
+
       var vcf = [
         "BEGIN:VCARD",
         "VERSION:3.0",
-        "FN:" + document.getElementById("pName").textContent,
-        "TITLE:" + document.getElementById("pRole").textContent,
-        "EMAIL:" + document.getElementById("pMail").textContent,
-        "URL:" + document.getElementById("pGh").href,
-        "ADR:;;" + document.getElementById("pLoc").textContent + ";;;;",
-        "NOTE:" + document.getElementById("pAbout").textContent,
+        "FN:" + escapeVCard(name),
+        "TITLE:" + escapeVCard(role),
+        phone ? "TEL;TYPE=CELL:" + escapeVCard(phone) : "",
+        email ? "EMAIL;TYPE=INTERNET:" + escapeVCard(email) : "",
+        location ? "ADR;TYPE=WORK:;;" + escapeVCard(location) + ";;;;" : "",
+        about ? "NOTE:" + escapeVCard(about) : "",
         "END:VCARD"
-      ].join("\n");
-      var blob = new Blob([vcf], { type: "text/vcard" });
+      ].filter(Boolean).join("\r\n") + "\r\n";
+
+      var blob = new Blob([vcf], { type: "text/vcard;charset=utf-8" });
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
       a.href = url;
-      a.download = "contact.vcf";
+      a.download = (name || "contact").replace(/[\\/:*?"<>|]/g, "_") + ".vcf";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast("Saved contact.vcf");
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      showToast("Contact file ready to save");
     }
-
     (function () {
       var card = document.getElementById("card");
       if (!card) return;
