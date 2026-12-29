@@ -40,7 +40,6 @@
       perspective: 1200px;
     }
 
-    /* Top Bar */
     .toolbar {
       width: 100%;
       max-width: 860px;
@@ -77,13 +76,8 @@
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
-    .swatch:hover {
-      transform: scale(1.15);
-    }
-
-    .swatch.active {
-      border-color: #ffffff;
-    }
+    .swatch:hover { transform: scale(1.15); }
+    .swatch.active { border-color: #ffffff; }
 
     .btn {
       background: var(--accent-soft);
@@ -97,15 +91,9 @@
       transition: filter 0.2s, transform 0.1s;
     }
 
-    .btn:hover {
-      filter: brightness(1.15);
-    }
+    .btn:hover { filter: brightness(1.15); }
+    .btn:active { transform: scale(0.97); }
 
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    /* Card & 3D Tilt */
     .card-wrapper {
       width: 100%;
       max-width: 860px;
@@ -141,11 +129,8 @@
       transition: opacity 0.25s ease;
     }
 
-    .card:hover::before {
-      opacity: 1;
-    }
+    .card:hover::before { opacity: 1; }
 
-    /* Profile Sidebar */
     .profile {
       display: flex;
       flex-direction: column;
@@ -188,9 +173,7 @@
       cursor: pointer;
     }
 
-    .handle:hover {
-      text-decoration: underline;
-    }
+    .handle:hover { text-decoration: underline; }
 
     .role {
       color: var(--muted);
@@ -219,7 +202,6 @@
       box-shadow: 0 0 8px #3fb950;
     }
 
-    /* Main Details & Tabs */
     .details {
       display: flex;
       flex-direction: column;
@@ -265,9 +247,7 @@
       animation: fadeIn 0.22s ease;
     }
 
-    .tab-panel.active {
-      display: flex;
-    }
+    .tab-panel.active { display: flex; }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
@@ -343,9 +323,7 @@
       word-break: break-all;
     }
 
-    .links a:hover {
-      color: var(--accent);
-    }
+    .links a:hover { color: var(--accent); }
 
     .copy-mini {
       background: transparent;
@@ -362,7 +340,6 @@
       border-color: var(--accent);
     }
 
-    /* Workflows Tab */
     .workflow-list {
       display: flex;
       flex-direction: column;
@@ -390,7 +367,6 @@
       line-height: 1.45;
     }
 
-    /* QR Tab */
     .qr-box {
       display: flex;
       flex-direction: column;
@@ -423,7 +399,6 @@
       padding-top: 2px;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -447,24 +422,19 @@
     }
 
     @media (max-width: 740px) {
-      .card {
-        grid-template-columns: 1fr;
-      }
+      .card { grid-template-columns: 1fr; }
       .profile {
         border-right: none;
         border-bottom: 1px solid var(--border);
         padding-right: 0;
         padding-bottom: 20px;
       }
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
+      .grid-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Controls -->
   <div class="toolbar">
     <div class="theme-swatches" aria-label="Accent color switcher">
       <span class="theme-label">Theme</span>
@@ -478,10 +448,8 @@
     <button class="btn" id="downloadVcfBtn">Save Contact (.vcf)</button>
   </div>
 
-  <!-- 3D Tilt Wrapper -->
   <div class="card-wrapper" id="cardWrapper">
     <main class="card" id="card">
-      <!-- Left Profile Column -->
       <section class="profile">
         <div class="avatar" id="avatarText"></div>
         <h1 class="name" id="nameText"></h1>
@@ -493,7 +461,6 @@
         </div>
       </section>
 
-      <!-- Right Content Column -->
       <section class="details">
         <nav class="tabs" role="tablist">
           <button class="tab-btn active" data-tab="overview">Overview</button>
@@ -501,7 +468,6 @@
           <button class="tab-btn" data-tab="qr">QR Code</button>
         </nav>
 
-        <!-- Overview Tab -->
         <div class="tab-panel active" id="tab-overview">
           <div class="panel">
             <h3>About Me</h3>
@@ -546,7 +512,6 @@
           </div>
         </div>
 
-        <!-- Workflows Tab -->
         <div class="tab-panel" id="tab-workflows">
           <div class="panel">
             <h3>Key Operations &amp; Automation</h3>
@@ -567,7 +532,6 @@
           </div>
         </div>
 
-        <!-- QR Code Tab -->
         <div class="tab-panel" id="tab-qr">
           <div class="panel qr-box">
             <div class="qr-frame">
@@ -601,119 +565,3 @@
       email: "you@example.com",
       location: "Calamba, Philippines",
       linkedin: "linkedin.com/in/yourprofile",
-      about: "Managing return-to-warehouse tracking, RNR claims, and automated reconciliation workflows. Based in the Philippines | Cloud Ecommerce Operations."
-    };
-
-    const $ = (id) => document.getElementById(id);
-
-    function showToast(msg) {
-      const toast = $("toast");
-      toast.textContent = msg;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2000);
-    }
-
-    function getInitials(name) {
-      return name.trim().split(/\s+/).slice(0, 2).map((n) => n[0]?.toUpperCase() || "").join("") || "YN";
-    }
-
-    function renderProfile() {
-      const h = profile.handle.replace(/^@/, "");
-      const ghUrl = `https://github.com/${h}`;
-      const liUrl = profile.linkedin.startsWith("http") ? profile.linkedin : `https://${profile.linkedin}`;
-
-      $("avatarText").textContent = getInitials(profile.name);
-      $("nameText").textContent = profile.name;
-      $("handleText").textContent = `@${h}`;
-      $("roleText").textContent = profile.role;
-      $("aboutText").textContent = profile.about;
-
-      $("githubLink").textContent = `github.com/${h}`;
-      $("githubLink").href = ghUrl;
-      $("emailLink").textContent = profile.email;
-      $("emailLink").href = `mailto:${profile.email}`;
-      $("locationText").textContent = profile.location;
-      $("linkedinLink").textContent = profile.linkedin.replace(/^https?:\/\//, "");
-      $("linkedinLink").href = liUrl;
-
-      $("qrLabel").textContent = `github.com/${h}`;
-      $("qrImage").src = `https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=${encodeURIComponent(ghUrl)}`;
-    }
-
-    // 3D Tilt & Spotlight
-    const cardWrapper = $("cardWrapper");
-    const card = $("card");
-    cardWrapper.addEventListener("mousemove", (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -5;
-      const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 5;
-      cardWrapper.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-      card.style.setProperty("--mouse-x", `${x}px`);
-      card.style.setProperty("--mouse-y", `${y}px`);
-    });
-    cardWrapper.addEventListener("mouseleave", () => {
-      cardWrapper.style.transform = "rotateX(0deg) rotateY(0deg)";
-    });
-
-    // Tabs
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        $(`tab-${btn.dataset.tab}`).classList.add("active");
-      });
-    });
-
-    // Theme Swatches
-    document.querySelectorAll(".swatch").forEach((swatch) => {
-      swatch.addEventListener("click", () => {
-        document.querySelectorAll(".swatch").forEach((s) => s.classList.remove("active"));
-        swatch.classList.add("active");
-        document.documentElement.style.setProperty("--accent", swatch.dataset.accent);
-        document.documentElement.style.setProperty("--accent-glow", swatch.dataset.glow);
-        document.documentElement.style.setProperty("--accent-soft", swatch.dataset.soft);
-      });
-    });
-
-    // Copy buttons
-    $("handleText").addEventListener("click", () => {
-      navigator.clipboard.writeText($("handleText").textContent).then(() => showToast("GitHub handle copied!"));
-    });
-    document.querySelectorAll(".copy-mini").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const text = $(btn.dataset.copyTarget).textContent;
-        navigator.clipboard.writeText(text).then(() => showToast("Copied to clipboard!"));
-      });
-    });
-
-    // Download vCard (.vcf)
-    $("downloadVcfBtn").addEventListener("click", () => {
-      const h = profile.handle.replace(/^@/, "");
-      const vcf = [
-        "BEGIN:VCARD",
-        "VERSION:3.0",
-        `FN:${profile.name}`,
-        `TITLE:${profile.role}`,
-        `EMAIL:${profile.email}`,
-        `URL:https://github.com/${h}`,
-        `ADR:;;${profile.location};;;;`,
-        `NOTE:${profile.about}`,
-        "END:VCARD"
-      ].join("\n");
-      const blob = new Blob([vcf], { type: "text/vcard" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `${h}-contact.vcf`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("Contact card (.vcf) downloaded!");
-    });
-
-    renderProfile();
-  </script>
-</body>
-</html>
