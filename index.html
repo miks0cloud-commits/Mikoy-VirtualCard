@@ -10,7 +10,6 @@
       --card-bg: #161b22;
       --panel-bg: #0d1117;
       --border: #30363d;
-      --border-green: rgba(63, 185, 80, 0.35);
       --text: #e6edf3;
       --muted: #8b949e;
       --accent: #3fb950;
@@ -18,12 +17,7 @@
       --accent-soft: rgba(63, 185, 80, 0.14);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
 
     body {
       min-height: 100vh;
@@ -40,14 +34,7 @@
       color: var(--text);
     }
 
-    .toolbar {
-      width: 100%;
-      max-width: 860px;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      margin-bottom: 16px;
-    }
+    .toolbar { width: 100%; max-width: 860px; display: flex; justify-content: flex-end; margin-bottom: 16px; }
 
     .btn {
       background: var(--accent-soft);
@@ -59,23 +46,18 @@
       font-weight: 600;
       cursor: pointer;
     }
-
-    .btn:hover {
-      background: var(--accent);
-      color: #0d1117;
-      box-shadow: 0 0 18px var(--accent-glow);
-    }
+    .btn:hover { background: var(--accent); color: #0d1117; box-shadow: 0 0 18px var(--accent-glow); }
 
     .card-wrapper {
       width: 100%;
       max-width: 860px;
       transform: perspective(1200px) rotateX(0deg) rotateY(0deg);
-      transition: transform 0.16s ease-out;
+      transition: transform 0.15s ease-out;
     }
 
     .card {
       width: 100%;
-      background-color: var(--card-bg);
+      background: var(--card-bg);
       border: 1.5px solid var(--border);
       border-radius: 16px;
       padding: 28px;
@@ -84,11 +66,7 @@
       gap: 24px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
     }
-
-    .card:hover {
-      border-color: var(--accent);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 28px rgba(63, 185, 80, 0.16);
-    }
+    .card:hover { border-color: var(--accent); }
 
     .profile {
       display: flex;
@@ -98,7 +76,6 @@
       justify-content: center;
       padding-right: 18px;
       border-right: 1px solid var(--border);
-      min-width: 0;
     }
 
     .avatar {
@@ -111,14 +88,7 @@
       background: var(--bg);
       margin-bottom: 16px;
     }
-
-    .avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 20%;
-      display: block;
-    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
 
     .name { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
     .handle { color: var(--accent); font-size: 14px; margin-bottom: 10px; cursor: pointer; }
@@ -134,23 +104,10 @@
       border-radius: 999px;
       padding: 6px 12px;
     }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 8px var(--accent);
-    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
 
     .details { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-    }
+    .tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
 
     .tab-btn {
       background: var(--bg);
@@ -162,34 +119,4 @@
       font-weight: 500;
       cursor: pointer;
     }
-
-    .tab-btn.active {
-      color: var(--accent);
-      background: var(--accent-soft);
-      border-color: var(--accent);
-    }
-
-    .tab-panel { display: none; flex-direction: column; gap: 16px; }
-    .tab-panel.active { display: flex; }
-
-    .panel {
-      background-color: var(--panel-bg);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 18px;
-      min-width: 0;
-    }
-
-    .panel:hover { border-color: var(--border-green); }
-
-    .panel h3 {
-      font-size: 11px;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    .panel p { font-size: 14px; line-height: 1.55; }
-
-    .grid-2 { display:
+    .tab-btn.active { color: var(--accent); background: var
