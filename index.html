@@ -33,7 +33,9 @@
 
     .toolbar {
       display: flex;
+      flex-wrap: wrap;
       justify-content: flex-end;
+      gap: 8px;
       margin-bottom: 14px;
     }
 
@@ -54,10 +56,13 @@
     }
 
     .tilt-stage {
-      perspective: 1200px;
+      perspective: 1100px;
+      touch-action: none;
     }
 
     .card {
+      position: relative;
+      overflow: hidden;
       display: flex;
       flex-wrap: wrap;
       gap: 24px;
@@ -66,8 +71,33 @@
       border-radius: 16px;
       padding: 28px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      transform-style: preserve-3d;
       transform: rotateX(0deg) rotateY(0deg);
-      transition: transform 0.14s ease-out;
+      transition: transform 0.08s ease-out;
+      will-change: transform;
+      --gx: 50%;
+      --gy: 50%;
+      --glare: 0;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at var(--gx) var(--gy),
+        rgba(126, 231, 135, calc(0.2 * var(--glare))),
+        rgba(63, 185, 80, calc(0.07 * var(--glare))) 34%,
+        transparent 66%
+      );
+      transition: opacity 0.15s ease;
+      z-index: 2;
+    }
+
+    .card > * {
+      position: relative;
+      z-index: 1;
     }
 
     .side {
@@ -79,6 +109,7 @@
       justify-content: center;
       padding-right: 20px;
       border-right: 1px solid #30363d;
+      transform: translateZ(18px);
     }
 
     .avatar {
@@ -89,6 +120,7 @@
       overflow: hidden;
       background: #0d1117;
       margin-bottom: 14px;
+      box-shadow: 0 10px 26px rgba(63, 185, 80, 0.22);
     }
 
     .avatar img {
@@ -127,6 +159,7 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
+      transform: translateZ(12px);
     }
 
     .tabs {
@@ -236,6 +269,7 @@
     .foot {
       display: flex;
       flex-wrap: wrap;
+      justify-content: space-between;
       gap: 12px;
       font-size: 12px;
       color: #8b949e;
@@ -270,10 +304,11 @@
 <body>
   <div class="wrap">
     <div class="toolbar">
+      <button class="btn" type="button" id="resetTiltBtn">Reset Tilt</button>
       <button class="btn" type="button" onclick="saveVcf()">Save Contact (.vcf)</button>
     </div>
 
-    <div class="tilt-stage">
+    <div class="tilt-stage" id="tiltStage">
       <main class="card" id="card">
         <section class="side">
           <div class="avatar">
@@ -289,7 +324,6 @@
           <div class="tabs">
             <button class="tab is-active" id="tabBtn-overview" type="button" onclick="openTab('overview')">Overview</button>
             <button class="tab" id="tabBtn-workflows" type="button" onclick="openTab('workflows')">Workflows</button>
-            
           </div>
 
           <div class="panel-group is-active" id="panel-overview">
@@ -319,10 +353,10 @@
                   <li>
                     <a id="pMail" href="https://mail.google.com/mail/?view=cm&fs=1&to=miks.oncloud%40gmail.com&su=Hello%20Mikoy" target="_blank" rel="noopener noreferrer">miks.oncloud@gmail.com</a>
                     <button class="copy" type="button" onclick="copyEl('pMail', 'Email copied')">Copy</button>
-                    </li>
-                      <li>
-                     <a id="pSms" href="sms:+639931246863?body=Hi%20there">+63 993 124 6863</a>
-                     <button class="copy" type="button" onclick="copyEl('pSms', 'Number copied')">Copy</button>
+                  </li>
+                  <li>
+                    <a id="pSms" href="sms:+639931246863?body=Hi%20there">+63 993 124 6863</a>
+                    <button class="copy" type="button" onclick="copyEl('pSms', 'Number copied')">Copy</button>
                   </li>
                   <li><span id="pLoc">Calamba City Laguna Philippines</span></li>
                 </ul>
@@ -340,20 +374,17 @@
               <div class="wf">
                 <strong>Daily Instant Orders Monitoring</strong>
                 <span>Continuously filter and chase Shopee Instant orders through tight booking and handover before cut-offs, verify fast picks and Priority packing, track rider pickups so nothing stays stuck in "Awaiting Dispatch," pause capacity during bottlenecks, and log cancellations or failed handovers to monitoring sheets.</span>
-             </div>
+              </div>
               <div class="wf">
                 <strong>Google Sheets </strong>
                 <span>Manipulating assigned sheets using ARRAYFORMULA, MAP, LAMBDA, XLOOKUP, and IMPORTRANGE across multi-brand/platform Admin Monitoring Accounts.</span>
               </div>
-              <div class="wf">
-              </div>
             </div>
           </div>
-  
 
           <div class="foot">
             <span>Cloud Logic Limited</span>
-           
+            <span id="motionReadout">Tilt: Pointer / Drag</span>
           </div>
         </section>
       </main>
@@ -412,6 +443,7 @@
       }
       document.body.removeChild(field);
     }
+
     function escapeVCard(value) {
       return String(value || "")
         .replace(/\\/g, "\\\\")
@@ -452,18 +484,95 @@
       setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
       showToast("Contact file ready to save");
     }
+
     (function () {
+      var stage = document.getElementById("tiltStage");
       var card = document.getElementById("card");
-      if (!card) return;
-      card.addEventListener("mousemove", function (e) {
+      var resetBtn = document.getElementById("resetTiltBtn");
+      var readout = document.getElementById("motionReadout");
+
+      var MAX_TILT = 18;
+      var targetRx = 0, targetRy = 0, targetGx = 50, targetGy = 50, targetGlare = 0;
+      var curRx = 0, curRy = 0, curGx = 50, curGy = 50, curGlare = 0;
+      var pointerActive = false;
+
+      function setTargetFromNorm(nx, ny, glare) {
+        var clampedX = Math.max(-1, Math.min(1, nx));
+        var clampedY = Math.max(-1, Math.min(1, ny));
+        targetRy = clampedX * MAX_TILT;
+        targetRx = -clampedY * MAX_TILT;
+        targetGx = ((clampedX + 1) * 50).toFixed(1);
+        targetGy = ((clampedY + 1) * 50).toFixed(1);
+        targetGlare = glare;
+      }
+
+      function animate() {
+        var k = 0.14;
+        curRx += (targetRx - curRx) * k;
+        curRy += (targetRy - curRy) * k;
+        curGx += (Number(targetGx) - curGx) * k;
+        curGy += (Number(targetGy) - curGy) * k;
+        curGlare += (targetGlare - curGlare) * k;
+
+        if (card) {
+          card.style.transform =
+            "rotateX(" + curRx.toFixed(2) + "deg) rotateY(" + curRy.toFixed(2) + "deg)";
+          card.style.setProperty("--gx", curGx.toFixed(1) + "%");
+          card.style.setProperty("--gy", curGy.toFixed(1) + "%");
+          card.style.setProperty("--glare", curGlare.toFixed(2));
+        }
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+
+      function updateFromPointer(e) {
+        if (!card) return;
         var r = card.getBoundingClientRect();
-        var rx = ((e.clientY - r.top) / r.height - 0.5) * -10;
-        var ry = ((e.clientX - r.left) / r.width - 0.5) * 10;
-        card.style.transform = "rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
+        var nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        var ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        setTargetFromNorm(nx, ny, 1);
+        if (readout) readout.textContent = "Tilt: Manual (" + curRy.toFixed(0) + "°, " + curRx.toFixed(0) + "°)";
+      }
+
+      if (stage) {
+        stage.addEventListener("pointerenter", function (e) {
+          pointerActive = true;
+          updateFromPointer(e);
+        });
+
+        stage.addEventListener("pointermove", function (e) {
+          if (e.pointerType === "touch" && !pointerActive) return;
+          updateFromPointer(e);
+        });
+
+        stage.addEventListener("pointerdown", function (e) {
+          pointerActive = true;
+          updateFromPointer(e);
+        });
+
+        stage.addEventListener("pointerleave", function () {
+          pointerActive = false;
+          setTargetFromNorm(0, 0, 0);
+          if (readout) readout.textContent = "Tilt: Centered";
+        });
+      }
+
+      window.addEventListener("pointerup", function () {
+        if (pointerActive) {
+          pointerActive = false;
+          setTargetFromNorm(0, 0, 0);
+          if (readout) readout.textContent = "Tilt: Centered";
+        }
       });
-      card.addEventListener("mouseleave", function () {
-        card.style.transform = "rotateX(0deg) rotateY(0deg)";
-      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          pointerActive = false;
+          setTargetFromNorm(0, 0, 0);
+          if (readout) readout.textContent = "Tilt: Recentered";
+          showToast("Tilt recentered");
+        });
+      }
     })();
   </script>
 </body>
